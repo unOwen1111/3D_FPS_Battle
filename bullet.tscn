@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://papdrp2n4jha"]
+
+[ext_resource type="Script" uid="uid://vonfvm2rtbr5" path="res://bullet.gd" id="1_v7oki"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_rtl8c"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_v7oki"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_v7oki"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Bullet" type="Area3D" unique_id=497783296]
+script = ExtResource("1_v7oki")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=109568352]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_rtl8c")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2034355064]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_v7oki")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1557406866]
+replication_config = SubResource("SceneReplicationConfig_v7oki")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

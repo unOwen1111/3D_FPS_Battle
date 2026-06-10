@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dbpdrrwbfwwrm"]
+
+[ext_resource type="Script" uid="uid://ti2ffrc7yelw" path="res://title.gd" id="1_y7k74"]
+[ext_resource type="Texture2D" uid="uid://dfomi7teh4h65" path="res://icon.svg" id="2_oyqm6"]
+
+[node name="Title" type="CanvasLayer" unique_id=1095866854]
+script = ExtResource("1_y7k74")
+
+[node name="Title" type="TextureRect" parent="." unique_id=1399936378]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_oyqm6")
+
+[node name="Host" type="Button" parent="." unique_id=1315339202]
+offset_left = 199.0
+offset_top = 300.0
+offset_right = 350.0
+offset_bottom = 331.0
+text = "Host"
+
+[node name="Join" type="Button" parent="." unique_id=555001002]
+offset_left = 199.0
+offset_top = 385.0
+offset_right = 350.0
+offset_bottom = 416.0
+text = "Join"
+
+[connection signal="pressed" from="Host" to="." method="_on_room_pressed"]
+[connection signal="pressed" from="Join" to="." method="_on_join_pressed"]
